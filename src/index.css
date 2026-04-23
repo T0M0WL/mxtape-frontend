@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* Custom Lo-Fi Utilities */
+.font-marker {
+    font-family: 'Permanent Marker', cursive;
+}
+
+.font-typewriter {
+    font-family: 'Courier Prime', monospace;
+}
+
+.font-space-mono {
+    font-family: 'Space Mono', monospace;
+}
+
+/* Grainy Texture Overlay */
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Paper Card Effect */
+.paper-card {
+    background-color: #fdfbf7;
+    color: #1a1a1a;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+    border: 1px solid #e5e5e5;
+    transform: rotate(-1deg);
+    padding: 1rem;
+}
+
+/* Masking Tape Effect */
+.tape-strip {
+    background-color: rgba(255, 255, 235, 0.9);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transform: rotate(2deg);
+    border-left: 1px dashed rgba(0, 0, 0, 0.1);
+    border-right: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+/* Brutalist Input */
+.brutalist-input {
+    border: 3px solid #000;
+    border-radius: 0;
+    background-color: #fff;
+    color: #000;
+    box-shadow: 4px 4px 0 #000;
+    transition: all 0.1s ease;
+}
+
+.brutalist-input:focus {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000;
+    outline: none;
+}
+
+/* Brutalist Button */
+.brutalist-btn {
+    border: 3px solid #000;
+    background-color: #ffde34;
+    /* Sticker Yellow */
+    color: #000;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 #000;
+    transition: all 0.1s ease;
+    cursor: pointer;
+}
+
+.brutalist-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+.brutalist-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    border-color: #999;
+}

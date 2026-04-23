@@ -1,0 +1,455 @@
+@keyframes spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ocr-pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-fade {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-pulse-fade {
+  animation: pulse-fade 1.5s ease-in-out infinite;
+}
+
+@keyframes spin-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes dot-pulse {
+  0% {
+    transform: scale(1);
+    background-color: #e90061;
+  }
+
+  50% {
+    transform: scale(1.1);
+    background-color: #61d6b2;
+  }
+
+  100% {
+    transform: scale(1);
+    background-color: #e90061;
+  }
+}
+
+@keyframes stripe-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(34.2px);
+  }
+}
+
+@keyframes stripe-mask-scroll {
+  from {
+    -webkit-mask-position-x: 0;
+    mask-position-x: 0;
+  }
+
+  to {
+    -webkit-mask-position-x: 34.2px;
+    mask-position-x: 34.2px;
+  }
+}
+
+@keyframes stripe-bg-scroll {
+  from {
+    background-position: 0px 0px, 0% 0%;
+  }
+
+  to {
+    background-position: 34.2px 0px, 0% 0%;
+  }
+}
+
+
+/* Swiss Design horizontal pattern loop (moves 100px to loop the SVG box seamlessly) */
+@keyframes swiss-patt-scroll {
+  from {
+    background-position: 0 center;
+  }
+
+  to {
+    background-position: 100px center;
+  }
+}
+
+/* Light Blue pattern loop moving left to right */
+@keyframes lblue-patt-scroll {
+  from {
+    background-position: -100px center;
+  }
+
+  to {
+    background-position: 0 center;
+  }
+}
+
+.animated-border-bar {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #aed1c3,
+    #aed1c3 7px,
+    #f26493 7px,
+    #f26493 14px
+  );
+  background-size: 20px 20px;
+  animation: border-scroll 2s linear infinite;
+}
+
+.animated-border-bar-rev {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #aed1c3,
+    #aed1c3 7px,
+    #f26493 7px,
+    #f26493 14px
+  );
+  background-size: 20px 20px;
+  animation: border-scroll-rev 2s linear infinite;
+}
+
+@keyframes border-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 20px 0; }
+}
+
+@keyframes border-scroll-rev {
+  from { background-position: 20px 0; }
+  to { background-position: 0 0; }
+}
+
+/* Next Button Pattern Scroll */
+@keyframes next-patt-scroll {
+  from {
+    background-position: 0 center;
+  }
+
+  to {
+    background-position: 100px center;
+  }
+}
+
+.next-button-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 206.01px;
+  height: 72.99px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.next-button-mask-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.next-button-pattern {
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: next-patt-scroll 16s linear infinite;
+  /* 25% of 4s = 16s */
+  transition: animation-duration 0.8s ease-in-out;
+}
+
+.next-button-container:hover .next-button-pattern {
+  animation-duration: 4s;
+  /* Normal speed */
+}
+
+.next-button-outer {
+  position: absolute;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.next-button-outer-over {
+  opacity: 0;
+}
+
+.next-button-container:hover .next-button-outer-over {
+  opacity: 1;
+}
+
+.next-button-container:hover .next-button-outer-base {
+  opacity: 0;
+}
+
+.next-button-text {
+  position: relative;
+  z-index: 10;
+  transition: color 0.2s ease;
+}
+
+.next-button-container:hover .next-button-text {
+  color: #FFFFFF !important;
+}
+
+/* ─── Short Button (NEXT / BACK on screens 2-4) ─────────────────────────── */
+
+.short-button-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 146.01px;
+  height: 72.99px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.short-button-container:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(1) !important;
+  pointer-events: none;
+}
+
+.short-button-mask-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.short-button-pattern {
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: next-patt-scroll 16s linear infinite;
+  transition: animation-duration 0.8s ease-in-out;
+}
+
+.short-button-container:hover .short-button-pattern {
+  animation-duration: 4s;
+}
+
+.short-button-outer {
+  position: absolute;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.short-button-outer-over {
+  opacity: 0;
+}
+
+.short-button-container:hover .short-button-outer-over {
+  opacity: 1;
+}
+
+.wide-button-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.wide-button-pattern {
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: lblue-patt-scroll 16s linear infinite;
+  transition: animation-duration 0.8s ease-in-out;
+}
+
+.wide-button-container:hover .wide-button-pattern {
+  animation-duration: 4s;
+}
+
+.short-button-container:hover .short-button-outer-base {
+  opacity: 0;
+}
+
+.short-button-text {
+  position: relative;
+  z-index: 10;
+  transition: color 0.2s ease;
+}
+
+.short-button-container:hover .short-button-text {
+  color: #FFFFFF !important;
+}
+
+/* ─── Big Round Button (Screen 3 Upload) ─────────────────────────── */
+
+.big-round-button-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 231.5px;
+  height: 231.5px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.big-round-button-mask-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.big-round-button-pattern {
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: next-patt-scroll 16s linear infinite;
+  transition: animation-duration 0.8s ease-in-out;
+}
+
+.big-round-button-container:hover .big-round-button-pattern {
+  animation-duration: 4s;
+}
+
+.big-round-button-outer {
+  position: absolute;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.big-round-button-outer-over {
+  opacity: 0;
+}
+
+.big-round-button-container:hover .big-round-button-outer-over {
+  opacity: 1;
+}
+
+.big-round-button-container:hover .big-round-button-outer-base {
+  opacity: 0;
+}
+
+.big-round-button-text-container {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.2s ease;
+  width: 100%;
+  height: 100%;
+}
+
+/* Global placeholder styling */
+::placeholder {
+  color: #f26493 !important;
+  opacity: 1;
+  /* Firefox */
+  text-transform: uppercase;
+}
+
+
+.animate-ocr-pulse {
+  animation: ocr-pulse 2s infinite ease-in-out;
+}
+
+.animate-ocr-fast {
+  animation-duration: 1.25s !important;
+}
+
+.diagonal-progress-bar {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #aed1c3,
+    #aed1c3 7px,
+    #f26493 7px,
+    #f26493 14px
+  );
+  background-size: 20px 20px;
+  animation: border-scroll 2s linear infinite;
+  height: 10px;
+  width: 200px;
+  border-radius: 5px;
+}
+
+@keyframes pulse-opacity {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulsing-text {
+  animation: pulse-opacity 1.5s ease-in-out infinite;
+}
+
+@keyframes ocr-text-color-pulse {
+  0%, 100% { color: #e0dbd5; }
+  50% { color: #ffffff; }
+}
+
+.animate-ocr-text-pulse {
+  animation: ocr-text-color-pulse 2s ease-in-out infinite;
+}
+/* Prevent iOS zoom on input focus by ensuring at least 16px font size on mobile */
+@media (max-width: 767px) {
+  input[type="text"], 
+  input[type="number"], 
+  input[type="email"], 
+  textarea {
+    font-size: 16px !important;
+  }
+}
